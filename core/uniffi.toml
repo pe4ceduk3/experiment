@@ -1,0 +1,3 @@
+[bindings.kotlin]
+package_name = "game.deltaverge.tuion.rust"
+cdylib_name = "logic"
