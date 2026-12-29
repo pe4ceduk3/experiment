@@ -1,0 +1,14 @@
+.gradle/
+.kotlin/
+.idea/
+build/
+**/build/
+local.properties
+*.iml
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+core/target/
+kls_database.db
+/app/src/main/kotlin/generated/
