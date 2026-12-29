@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Logic</string>
+    <string name="title">Kotlin → Rust</string>
+    <string name="subtitle">Тонкая прослойка: кнопка вызывает add() из Rust через UniFFI.</string>
+    <string name="left_hint">Первое число</string>
+    <string name="right_hint">Второе число</string>
+    <string name="add_button">Сложить в Rust</string>
+    <string name="result_placeholder">Результат появится здесь</string>
+    <string name="result_format">Результат из Rust: %1$s</string>
+    <string name="invalid_input">Введите целые неотрицательные числа</string>
+    <string name="rust_error">Ошибка вызова Rust: %1$s</string>
+</resources>
