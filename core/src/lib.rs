@@ -6,8 +6,13 @@ pub fn add(left: u64, right: u64) -> u64 {
 }
 
 #[uniffi::export(callback_interface)]
-pub trait MyMathInterface {
+pub trait MyMathInterface: Send + Sync {
     fn sum(&self, arr: Vec<i32>) -> i32;
+}
+
+#[uniffi::export]
+pub fn get_obj(math: Box<dyn MyMathInterface>) -> i32 {
+    math.sum(vec![0, 1, 2, 3, 4, 5])
 }
 
 #[cfg(test)]

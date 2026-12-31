@@ -756,6 +756,8 @@ internal object IntegrityCheckingUniffiLib {
     internal fun ensureInitialized() = Unit
     external fun uniffi_logic_checksum_func_add(
     ): Int
+    external fun uniffi_logic_checksum_func_get_obj(
+    ): Int
     external fun uniffi_logic_checksum_method_mymathinterface_sum(
     ): Int
     external fun ffi_logic_uniffi_contract_version(
@@ -779,6 +781,8 @@ internal object UniffiLib {
     ): Unit
     external fun uniffi_logic_fn_func_add(`left`: Long,`right`: Long,uniffi_out_err: Pointer, 
     ): Long
+    external fun uniffi_logic_fn_func_get_obj(`math`: Long,uniffi_out_err: Pointer, 
+    ): Int
     external fun ffi_logic_rustbuffer_alloc(`size`: Long,uniffi_out_err: Pointer, 
     ): RustBuffer.ByValue
     external fun ffi_logic_rustbuffer_from_bytes(`bytes`: ForeignBytes.ByValue,uniffi_out_err: Pointer, 
@@ -899,6 +903,9 @@ private fun uniffiCheckContractApiVersion(lib: IntegrityCheckingUniffiLib) {
 @Suppress("UNUSED_PARAMETER")
 private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
     if ((lib.uniffi_logic_checksum_func_add() and 0xFFFF) != 46539) {
+        throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
+    }
+    if ((lib.uniffi_logic_checksum_func_get_obj() and 0xFFFF) != 46699) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
     if ((lib.uniffi_logic_checksum_method_mymathinterface_sum() and 0xFFFF) != 61710) {
@@ -1225,6 +1232,17 @@ public object FfiConverterSequenceInt: FfiConverterRustBuffer<List<kotlin.Int>> 
         
         FfiConverterULong.lower(`left`),
         FfiConverterULong.lower(`right`),_status)
+}
+    )
+    }
+    
+ fun `getObj`(`math`: MyMathInterface): kotlin.Int {
+            return FfiConverterInt.lift(
+    uniffiRustCall() { _status ->
+    UniffiLib.uniffi_logic_fn_func_get_obj(
+    
+        
+        FfiConverterTypeMyMathInterface.lower(`math`),_status)
 }
     )
     }
